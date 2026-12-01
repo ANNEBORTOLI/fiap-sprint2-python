@@ -57,6 +57,28 @@ python3 main.py
 
 Para conferir a versão instalada, use `python --version`.
 
+### 🎨 Como verificar a PEP 8
+
+O `pycodestyle` é a ferramenta que confere se o código segue a PEP 8, o guia de estilo do Python. Ele é usado só para conferir o código e não é necessário para executar o programa.
+
+```bash
+# 1. Instale a ferramenta (só na primeira vez)
+pip install pycodestyle
+
+# 2. Rode a verificação
+python -m pycodestyle main.py
+```
+
+✅ Se o comando terminar **sem mostrar nada**, o arquivo não tem nenhum aviso de PEP 8.
+
+⚠️ Se aparecer algum aviso, ele vem no formato `arquivo:linha:coluna: código mensagem`, por exemplo:
+
+```
+main.py:86:1: E302 expected 2 blank lines, found 1
+```
+
+Isso indica a linha 86, coluna 1, com o aviso E302 (faltam duas linhas em branco antes da função).
+
 ---
 
 ## 🗂️ Funcionalidades do menu
@@ -137,7 +159,7 @@ Vale o **pior dos dois indicadores** (chuva ou nível da água):
 | 🟠 **ALERTA**     | a partir de 60 mm  | a partir de 200 cm |
 | 🔴 **EMERGÊNCIA** | a partir de 100 mm | a partir de 300 cm |
 
-> 🔄 Quando um bairro entra em ALERTA ou EMERGÊNCIA, as confirmações de segurança desse bairro são zeradas, para a contagem começar de novo.
+> 🔄 Quando um bairro passa de NORMAL ou ATENÇÃO para ALERTA ou EMERGÊNCIA, as confirmações de segurança desse bairro são zeradas, para a contagem começar de novo. Se o bairro já estava em ALERTA e piora para EMERGÊNCIA, quem já confirmou continua confirmado, porque já está no abrigo.
 
 ---
 
@@ -164,7 +186,7 @@ Vale o **pior dos dois indicadores** (chuva ou nível da água):
 | ⏭️ `break` e `continue`              | `break` em `buscar_morador()` e `cadastrar_morador()`; `continue` em `ler_inteiro()`, `contar_moradores_bairro()`, `relatorio_chuvas()`, `exibir_ranking()` e `painel_evacuacao()` |
 | 📈 Totais, médias, maior e menor     | `calcular_estatisticas()` e `relatorio_chuvas()`                                                                                                                                   |
 | 🧩 Funções com parâmetros e `return` | ex.: `classificar_risco(chuva_mm, nivel_cm)`, `calcular_estatisticas(valores)`, `registrar_missao(moradores)` e `ordenar_ranking(itens)`                                           |
-| ✨ f-strings e PEP 8                 | todas as saídas usam f-string, e o arquivo passa no `pycodestyle`                                                                                                                  |
+| ✨ f-strings e PEP 8                 | todas as saídas usam f-string, e o `pycodestyle` não aponta nenhum aviso no `main.py` (veja [Como verificar a PEP 8](#-como-verificar-a-pep-8))                                    |
 
 ---
 
@@ -172,15 +194,15 @@ Vale o **pior dos dois indicadores** (chuva ou nível da água):
 
 O arquivo `main.py` é dividido em seções:
 
-| Seção                             | Conteúdo                                                                                                                                                                           |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ⚙️ Constantes do sistema          | níveis de risco, limiares, bairros, abrigos, ruas, dias e missões                                                                                                                  |
-| 🗃️ Criação dos dados iniciais     | `criar_matriz_chuvas()` e `criar_moradores()`                                                                                                                                      |
-| 🛡️ Funções de entrada (validação) | `ler_inteiro()`, `ler_texto()`, `ler_sim_nao()` e `pausar()`                                                                                                                       |
-| 🔧 Funções auxiliares             | `escolher_bairro()`, `contar_moradores_bairro()`, `calcular_estatisticas()`, `buscar_morador()`, `escolher_morador()`, `ordenar_ranking()` e `bairros_em_alerta()`                 |
-| ⚖️ Regras de negócio              | `classificar_risco()`, `obter_orientacao()` e `exibir_cartao_alerta()`                                                                                                             |
-| 🧭 Funcionalidades do menu        | `registrar_leitura()`, `relatorio_chuvas()`, `consultar_abrigo()`, `cadastrar_morador()`, `registrar_missao()`, `exibir_ranking()`, `confirmar_seguranca()` e `painel_evacuacao()` |
-| 🏠 Menu principal                 | `exibir_menu()` e `main()`                                                                                                                                                         |
+| Seção                                        | Conteúdo                                                                                                                                                                           |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ⚙️ Constantes do programa                    | níveis de risco, limiares, bairros, abrigos, ruas, dias e missões                                                                                                                  |
+| 🗃️ Criação dos dados iniciais                | `criar_matriz_chuvas()` e `criar_moradores()`                                                                                                                                      |
+| 🛡️ Funções de entrada (validação dos inputs) | `ler_inteiro()`, `ler_texto()`, `ler_sim_nao()` e `pausar()`                                                                                                                       |
+| 🔧 Funções auxiliares                        | `escolher_bairro()`, `contar_moradores_bairro()`, `calcular_estatisticas()`, `buscar_morador()`, `escolher_morador()`, `ordenar_ranking()` e `bairros_em_alerta()`                 |
+| ⚖️ Regras de negócio                         | `classificar_risco()`, `obter_orientacao()` e `exibir_cartao_alerta()`                                                                                                             |
+| 🧭 Funcionalidades do menu                   | `registrar_leitura()`, `relatorio_chuvas()`, `consultar_abrigo()`, `cadastrar_morador()`, `registrar_missao()`, `exibir_ranking()`, `confirmar_seguranca()` e `painel_evacuacao()` |
+| 🏠 Menu principal                            | `exibir_menu()` e `main()`                                                                                                                                                         |
 
 ### 🧱 Estrutura dos dados
 
@@ -199,7 +221,8 @@ O arquivo `main.py` é dividido em seções:
 4. ✅ **Opção 7:** confirme a Cláudia. Depois volte à opção 8 e veja `1/3`.
 5. 🌧️ **Opção 2:** o domingo do Parque Burnier aparece com 120 mm, o total do bairro vai para 242 mm e ele entra na lista de solo encharcado.
 6. 🎯 **Opção 5:** registre uma missão e veja a mudança no ranking da opção 6.
-7. 🛡️ **Entradas inválidas:** teste letras, `-1`, `12.5` e a opção 9. O programa pede de novo e não fecha.
+7. 🔄 **Novo alerta zera as confirmações:** depois do item 4, registre na opção 1 o Parque Burnier com 10 mm e 50 cm (🟢 NORMAL) e, em seguida, com 120 mm e 150 cm de novo (🔴 EMERGÊNCIA). Na opção 8, a contagem volta para `0/3`.
+8. 🛡️ **Entradas inválidas:** teste letras, `-1`, `12.5` e a opção 9. O programa pede de novo e não fecha.
 
 ---
 
