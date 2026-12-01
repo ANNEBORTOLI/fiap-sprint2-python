@@ -170,7 +170,7 @@ Vale o **pior dos dois indicadores** (chuva ou nível da água):
 
 ## 🏗️ Organização do código
 
-O arquivo `cidade_resiliente.py` é dividido em seções:
+O arquivo `main.py` é dividido em seções:
 
 | Seção                             | Conteúdo                                                                                                                                                                           |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
