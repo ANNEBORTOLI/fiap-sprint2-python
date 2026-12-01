@@ -83,6 +83,8 @@ CONFIRMOU = 4
 # =====================================================================
 # CRIAÇÃO DOS DADOS INICIAIS
 # =====================================================================
+
+
 def criar_matriz_chuvas():
     """Devolve a matriz bairros x dias com chuva (mm) já cadastrada.
     Linha = bairro (mesma ordem de BAIRROS)
@@ -117,6 +119,8 @@ def criar_moradores():
 # =====================================================================
 # FUNÇÕES DE ENTRADA (VALIDAÇÃO DOS INPUTS)
 # =====================================================================
+
+
 def ler_inteiro(mensagem, minimo, maximo):
     """Pede um número inteiro até ele ser válido e estar na faixa."""
     while True:
@@ -163,6 +167,7 @@ def pausar():
 # =====================================================================
 # FUNÇÕES AUXILIARES
 # =====================================================================
+
 
 def escolher_bairro(bairros):
     """Lista os bairros numerados e devolve o índice escolhido."""
@@ -249,6 +254,7 @@ def bairros_em_alerta(riscos):
 # REGRAS DE NEGÓCIO
 # =====================================================================
 
+
 def classificar_risco(chuva_mm, nivel_cm):
     """Classifica o risco a partir da chuva (mm/24 h) e do nível da
     água (cm). Vale o pior dos dois indicadores. Devolve 0 a 3."""
@@ -287,7 +293,7 @@ def obter_orientacao(indice_risco):
 
 
 def exibir_cartao_alerta(indice_bairro, chuva_mm, nivel_cm, indice_risco):
-    """Mostra o cartão de alerta: nível, o que fazer agora, abrigo e 
+    """Mostra o cartão de alerta: nível, o que fazer agora, abrigo e
     rua a evitar."""
     print("\n" + "-" * 62)
     print(f" {NIVEIS_RISCO[indice_risco]}  |  {BAIRROS[indice_bairro]}")
@@ -307,6 +313,8 @@ def exibir_cartao_alerta(indice_bairro, chuva_mm, nivel_cm, indice_risco):
 # =====================================================================
 # FUNCIONALIDADES DO MENU
 # =====================================================================
+
+
 def registrar_leitura(chuvas, niveis_agua, riscos, moradores):
     """Opção 1: registra uma leitura, classifica o risco e mostra o
     alerta com orientação. Devolve o nível de risco calculado."""
@@ -324,6 +332,7 @@ def registrar_leitura(chuvas, niveis_agua, riscos, moradores):
     nivel = ler_inteiro("Nível da água do córrego (0 a 1000 cm): ",
                         0, 1000)
 
+    risco_anterior = riscos[indice_bairro]
     risco_novo = classificar_risco(chuva, nivel)
 
     # Guarda os dados: a chuva vai para a matriz (bairro x dia).
@@ -332,6 +341,13 @@ def registrar_leitura(chuvas, niveis_agua, riscos, moradores):
     riscos[indice_bairro] = risco_novo
 
     exibir_cartao_alerta(indice_bairro, chuva, nivel, risco_novo)
+
+    # Novo alerta no bairro: zera as confirmações para começar a
+    # contar de novo quem já chegou ao abrigo.
+    if risco_novo >= ALERTA and risco_anterior < ALERTA:
+        for morador in moradores:
+            if morador[BAIRRO] == indice_bairro:
+                morador[CONFIRMOU] = False
 
     # Alerta multicanal: quem não tem smartphone recebe ligação de voz.
     if risco_novo >= ATENCAO:
@@ -610,6 +626,8 @@ def painel_evacuacao(moradores, riscos):
 # =====================================================================
 # MENU PRINCIPAL
 # =====================================================================
+
+
 def exibir_menu():
     """Mostra as opções do menu principal."""
     print("Guardiões JF - Juiz de Fora/MG")
@@ -655,9 +673,9 @@ def main():
             case 0:
                 executando = False
                 print("\nAté logo! Prevenção é hábito coletivo.")
-          
-        if executando:        
-          pausar()
-          
+        if executando:
+            pausar()
+
+
 if __name__ == "__main__":
     main()
