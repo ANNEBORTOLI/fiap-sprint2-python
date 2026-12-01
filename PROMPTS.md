@@ -18,7 +18,7 @@ Pedimos explicações e adaptamos cada parte antes de avançar.
 
 > Com base na nossa entrega da Sprint 1, faça uma lista dos bairros mais afetados pelas chuvas de fevereiro de 2026.
 
-**Resultado:** a IA sugeriu bairros. O grupo escolheu e manteve: Parque Burnier, Três Moinhos, Santa Rita, Costa Carvalho e Industrial.
+**Resultado:** a IA sugeriu bairros. O grupo manteve os 8 bairros com mais mortes na pesquisa da Sprint 1: Parque Burnier, Industrial, Três Moinhos, Santa Rita, Costa Carvalho, Igrejinha, Linhares e Vila Ideal.
 
 ---
 
@@ -26,7 +26,7 @@ Pedimos explicações e adaptamos cada parte antes de avançar.
 
 > Agora crie uma lista com nomes aleatórios de possíveis abrigos para cada bairro.
 
-**Resultado:** a IA gerou nomes. O grupo adaptou para locais reais do município (escolas e ginásios).
+**Resultado:** a IA gerou nomes. O grupo usou nomes genéricos de escolas, ginásios e centros comunitários, porque os abrigos oficiais ainda precisam ser confirmados com a Defesa Civil.
 
 ---
 
@@ -34,7 +34,7 @@ Pedimos explicações e adaptamos cada parte antes de avançar.
 
 > Com base em dados públicos de chuvas, crie um ranking para níveis de atenção, alerta e emergência.
 
-**Resultado:** a IA sugeriu faixas. O grupo ajustou os valores (50 / 100 / 150 mm e cm) e registrou que os limites ainda precisam ser validados com a Defesa Civil.
+**Resultado:** a IA sugeriu faixas. O grupo definiu os limites de chuva em 30 / 60 / 100 mm (24 h) e de nível da água em 120 / 200 / 300 cm, valendo o pior dos dois indicadores, e registrou que os limites ainda precisam ser validados com a Defesa Civil.
 
 ---
 
@@ -42,7 +42,7 @@ Pedimos explicações e adaptamos cada parte antes de avançar.
 
 > Crie uma lista com nomes de ruas que tenha 8 posições.
 
-**Resultado:** a IA gerou 8 nomes. O grupo reduziu para 5 (um por bairro) e deixou descrições mais realistas (encosta, córrego, viaduto etc.).
+**Resultado:** a IA gerou 8 nomes, um para cada bairro. O grupo deixou descrições ligadas ao risco (encosta, córrego, baixada, beira-rio etc.).
 
 ---
 
@@ -82,22 +82,22 @@ Pedimos explicações e adaptamos cada parte antes de avançar.
 
 ## Demais prompts (dúvidas de lógica e decisões)
 
-| Nº  | Prompt (resumo)                                                                                                                                           | O que o grupo decidiu / aprendeu                                  |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 9   | “Explique a diferença entre `break` e `continue` com um exemplo do nosso contexto (fila de check-in).”                                                    | Usamos `continue` para pular quem já confirmou.                   |
-| 10  | “Como montar a função que classifica o risco? A regra é: o pior critério entre chuva e nível vale.”                                                       | Implementamos `classificar_risco` com if/elif.                    |
-| 11  | “Não quero símbolo de risco, só o nome do nível.”                                                                                                         | Removemos os símbolos.                                            |
-| 12  | “Como calcular total, média, maior e menor chuva de um bairro usando a matriz?”                                                                           | Criamos as funções de estatística.                                |
-| 13  | “A busca por nome do bairro está complicando. Não é melhor o usuário escolher por número? Evita erros já conseguimos usar funções auxiliares já criadas.” | Trocamos pela função `escolher_bairro`.                           |
-| 14  | “Na confirmação de segurança, faz sentido dar pontos? Estamos em emergência. Creio que a gamificação deve parar.”                                         | Decidimos **não** pontuar o check-in (RN03).                      |
-| 15  | “Como impedir que a mesma missão seja pontuada duas vezes na semana?”                                                                                     | Criamos a lista `missoes_cumpridas` e a verificação.              |
-| 16  | “Mostre só a parte do ranking: como ordenar os moradores por pontos e calcular a média por bairro.”                                                       | Implementamos o ranking com `sorted` e a média por morador ativo. |
-| 17  | “O menu com `match-case` está correto? O programa volta ao menu depois de cada opção?”                                                                    | Ajustamos o `main` e a pausa.                                     |
+| Nº  | Prompt (resumo)                                                                                                                                           | O que o grupo decidiu / aprendeu                                                                                                |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 9   | “Explique a diferença entre `break` e `continue` com um exemplo do nosso contexto (fila de check-in).”                                                    | Usamos `continue` para pular quem já confirmou.                                                                                 |
+| 10  | “Como montar a função que classifica o risco? A regra é: o pior critério entre chuva e nível vale.”                                                       | Implementamos `classificar_risco` com if/elif.                                                                                  |
+| 11  | “Não quero símbolo de risco, só o nome do nível.”                                                                                                         | Removemos os símbolos.                                                                                                          |
+| 12  | “Como calcular total, média, maior e menor chuva de um bairro usando a matriz?”                                                                           | Criamos as funções de estatística.                                                                                              |
+| 13  | “A busca por nome do bairro está complicando. Não é melhor o usuário escolher por número? Evita erros já conseguimos usar funções auxiliares já criadas.” | Trocamos pela função `escolher_bairro`.                                                                                         |
+| 14  | “Na confirmação de segurança, faz sentido dar pontos? Estamos em emergência. Creio que a gamificação deve parar.”                                         | Decidimos **não** pontuar o check-in.                                                                                           |
+| 15  | “Como impedir que a mesma missão seja pontuada duas vezes na semana?”                                                                                     | Avaliamos a ideia, mas não implementamos nesta sprint.                                                                          |
+| 16  | “Mostre só a parte do ranking: como ordenar os moradores por pontos e calcular a média por bairro.”                                                       | Implementamos a ordenação por seleção com laços `for` (sem `sorted`) e o ranking de bairros pela soma dos pontos dos moradores. |
+| 17  | “O menu com `match-case` está correto? O programa volta ao menu depois de cada opção?”                                                                    | Ajustamos o `main` e a pausa.                                                                                                   |
 
 ---
 
 ## Observações finais do grupo
 
 - A IA nunca entregou o programa final de uma vez. Cada funcionalidade foi pedida, explicada e adaptada.
-- Várias ideias da IA foram rejeitadas ou simplificadas (lista de 8 ruas, pontos no check-in, símbolos de risco, pontuação em emergência etc.).
+- Várias ideias da IA foram rejeitadas ou simplificadas: símbolos de risco, cálculo do tempo a pé, busca do bairro pelo nome digitado e pontos na confirmação de segurança.
 - O código final reflete as regras de negócio definidas pelo grupo na Sprint 1 e as decisões tomadas ao longo dos commits.
